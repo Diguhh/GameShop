@@ -1,0 +1,68 @@
+@model GameShop.Models.Jogo
+@{
+    ViewData["Title"] = Model.Titulo;
+}
+
+<a asp-controller="Catalogo" asp-action="Index" class="link-neon d-inline-block mb-3">&larr; Voltar ao Catálogo</a>
+
+<div class="row">
+    <div class="col-md-8">
+        <img src="@Model.ImagemUrl" alt="@Model.Titulo" class="img-fluid rounded mb-3" style="width:100%; max-height:400px; object-fit:cover;" />
+
+        <h1 class="fw-bold">@Model.Titulo</h1>
+        <p class="text-muted mb-3">@Model.Genero &middot; @Model.Plataforma</p>
+
+        <div class="vidro mb-4">
+            <h5>Acerca deste jogo</h5>
+            <p class="mb-0">@Model.Descricao</p>
+        </div>
+
+        <div class="vidro mb-4">
+            <h5>Requisitos do Sistema</h5>
+            <div class="row">
+                <div class="col-md-6">
+    <h6 class="texto-neon">Mínimos</h6>
+    <ul class="lista-requisitos">
+        @foreach (var item in Model.RequisitosMinimos.Split('|'))
+        {
+            <li>@item.Trim()</li>
+        }
+    </ul>
+</div>
+<div class="col-md-6">
+    <h6 class="texto-neon">Recomendados</h6>
+    <ul class="lista-requisitos">
+        @foreach (var item in Model.RequisitosRecomendados.Split('|'))
+        {
+            <li>@item.Trim()</li>
+        }
+    </ul>
+</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="vidro">
+            @if (Model.PrecoAntigo != null)
+            {
+                var desconto = (int)(100 - (Model.Preco / Model.PrecoAntigo.Value * 100));
+                <div class="desconto-tag mb-2">-@desconto%</div>
+                <p class="preco-antigo mb-0">@Model.PrecoAntigo.Value.ToString("F2") €</p>
+            }
+            <h3 class="texto-neon fw-bold mb-3">@Model.Preco.ToString("F2") €</h3>
+            <form asp-controller="Carrinho" asp-action="Adicionar" method="post" class="mb-3">
+                <input type="hidden" name="id" value="@Model.Id" />
+                <input type="hidden" name="titulo" value="@Model.Titulo" />
+                <input type="hidden" name="preco" value="@Model.Preco.ToString(System.Globalization.CultureInfo.InvariantCulture)" />
+                <input type="hidden" name="imagemUrl" value="@Model.ImagemUrl" />
+                <button type="submit" class="btn btn-neon w-100">Adicionar ao Carrinho</button>
+            </form>
+
+            <hr />
+            <p class="mb-1"><strong>Desenvolvedora:</strong> @Model.Desenvolvedora</p>
+            <p class="mb-1"><strong>Editora:</strong> @Model.Editora</p>
+            <p class="mb-0"><strong>Lançamento:</strong> @Model.DataLancamento</p>
+        </div>
+    </div>
+</div>

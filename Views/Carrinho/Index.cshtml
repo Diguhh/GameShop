@@ -1,0 +1,46 @@
+@model List<GameShop.Models.ItemCarrinho>
+@{
+    ViewData["Title"] = "Carrinho";
+    decimal total = Model.Sum(i => i.Preco * i.Quantidade);
+}
+
+<h1 class="fw-bold mb-4">O Meu Carrinho</h1>
+
+@if (!Model.Any())
+{
+    <div class="vidro text-center py-5">
+        <p class="mb-3">O teu carrinho está vazio.</p>
+        <a asp-controller="Catalogo" asp-action="Index" class="btn btn-neon">Ver Catálogo</a>
+    </div>
+}
+else
+{
+    @foreach (var item in Model)
+    {
+        <div class="linha-jogo">
+            <img src="@item.ImagemUrl" alt="@item.Titulo" />
+
+            <div class="info-jogo">
+                <h6>@item.Titulo</h6>
+                <p class="mb-0 text-muted small">@item.Preco.ToString("F2") € (unidade)</p>
+            </div>
+
+            <div class="d-flex align-items-center gap-2">
+                <a asp-action="Diminuir" asp-route-id="@item.JogoId" class="btn btn-sm btn-outline-light">-</a>
+                <span class="px-2">@item.Quantidade</span>
+                <a asp-action="Aumentar" asp-route-id="@item.JogoId" class="btn btn-sm btn-outline-light">+</a>
+            </div>
+
+            <div class="preco-area">
+                <div class="texto-neon fw-bold">@((item.Preco * item.Quantidade).ToString("F2")) €</div>
+                <a asp-action="Remover" asp-route-id="@item.JogoId" class="small text-danger">Remover</a>
+            </div>
+        </div>
+    }
+
+    <div class="vidro mt-4 text-end">
+        <h4 class="mb-3">Total: <span class="texto-neon">@total.ToString("F2") €</span></h4>
+        <a asp-action="Limpar" class="btn btn-outline-light me-2">Esvaziar Carrinho</a>
+        <button class="btn btn-neon">Finalizar Compra</button>
+    </div>
+}

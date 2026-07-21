@@ -1,0 +1,175 @@
+@model List<GameShop.Models.Jogo>
+@{
+    ViewData["Title"] = "Catálogo";
+    int paginaAtual = ViewBag.PaginaAtual;
+    int totalPaginas = ViewBag.TotalPaginas;
+}
+
+<h1 class="fw-bold mb-4">Catálogo de Jogos</h1>
+
+<div class="row">
+    <!-- Barra Lateral de Filtros -->
+    <div class="col-md-3 mb-4">
+        <div class="filtros">
+    <input type="text" id="pesquisaJogo" class="campo-pesquisa" placeholder="Pesquisar jogos..." />
+
+    <h6>Plataforma</h6>
+    <div class="form-check">
+        <input class="form-check-input filtro-plataforma" type="checkbox" value="PC" id="pc" checked>
+        <label class="form-check-label" for="pc">PC</label>
+    </div>
+    <div class="form-check">
+        <input class="form-check-input filtro-plataforma" type="checkbox" value="PS5" id="ps5" checked>
+        <label class="form-check-label" for="ps5">PlayStation</label>
+    </div>
+    <div class="form-check">
+        <input class="form-check-input filtro-plataforma" type="checkbox" value="Xbox" id="xbox" checked>
+        <label class="form-check-label" for="xbox">Xbox</label>
+    </div>
+    <div class="form-check">
+        <input class="form-check-input filtro-plataforma" type="checkbox" value="Switch" id="switch" checked>
+        <label class="form-check-label" for="switch">Nintendo Switch</label>
+    </div>
+
+    <h6>Género</h6>
+    <div class="form-check">
+        <input class="form-check-input filtro-genero" type="checkbox" value="RPG" id="rpg" checked>
+        <label class="form-check-label" for="rpg">RPG</label>
+    </div>
+    <div class="form-check">
+        <input class="form-check-input filtro-genero" type="checkbox" value="Ação" id="acao" checked>
+        <label class="form-check-label" for="acao">Ação</label>
+    </div>
+    <div class="form-check">
+        <input class="form-check-input filtro-genero" type="checkbox" value="Aventura" id="aventura" checked>
+        <label class="form-check-label" for="aventura">Aventura</label>
+    </div>
+    <div class="form-check">
+        <input class="form-check-input filtro-genero" type="checkbox" value="Desporto" id="desporto" checked>
+        <label class="form-check-label" for="desporto">Desporto</label>
+    </div>
+    <div class="form-check">
+        <input class="form-check-input filtro-genero" type="checkbox" value="Terror" id="terror" checked>
+        <label class="form-check-label" for="terror">Terror</label>
+    </div>
+    <div class="form-check">
+        <input class="form-check-input filtro-genero" type="checkbox" value="Indie" id="indie" checked>
+        <label class="form-check-label" for="indie">Indie</label>
+    </div>
+    <div class="form-check">
+        <input class="form-check-input filtro-genero" type="checkbox" value="Corridas" id="corridas" checked>
+        <label class="form-check-label" for="corridas">Corridas</label>
+    </div>
+    <div class="form-check">
+        <input class="form-check-input filtro-genero" type="checkbox" value="Sandbox" id="sandbox" checked>
+        <label class="form-check-label" for="sandbox">Sandbox</label>
+    </div>
+
+    <h6>Preço</h6>
+    <div class="form-check">
+        <input class="form-check-input" type="checkbox" id="promocao">
+        <label class="form-check-label" for="promocao">Apenas em promoção</label>
+    </div>
+</div>
+    </div>
+
+    <!-- Lista de Jogos -->
+    <div class="col-md-9">
+        <p class="text-muted mb-3">@Model.Count jogos nesta página</p>
+
+        @foreach (var jogo in Model)
+{
+    <a asp-controller="Catalogo" asp-action="Detalhes" asp-route-id="@jogo.Id"
+       class="linha-jogo text-decoration-none"
+       data-titulo="@jogo.Titulo.ToLower()"
+       data-plataforma="@jogo.Plataforma"
+       data-genero="@jogo.Genero"
+       data-promocao="@(jogo.PrecoAntigo != null ? "sim" : "nao")">
+        <img src="@jogo.ImagemUrl" alt="@jogo.Titulo" />
+
+        <div class="info-jogo">
+            <h6>@jogo.Titulo</h6>
+            <span class="tag-jogo">@jogo.Genero</span>
+            <span class="tag-jogo">@jogo.Plataforma</span>
+        </div>
+
+        <div class="preco-area">
+            @if (jogo.PrecoAntigo != null)
+            {
+                var desconto = (int)(100 - (jogo.Preco / jogo.PrecoAntigo.Value * 100));
+                <div class="desconto-tag">-@desconto%</div>
+                <div class="preco-antigo">@jogo.PrecoAntigo.Value.ToString("F2") €</div>
+            }
+            <div class="texto-neon fw-bold">@jogo.Preco.ToString("F2") €</div>
+        </div>
+    </a>
+        }
+
+        <!-- Paginação -->
+        @if (totalPaginas > 1)
+        {
+            <nav class="mt-4">
+                <ul class="paginacao">
+                    @if (paginaAtual > 1)
+                    {
+                        <li>
+                            <a asp-controller="Catalogo" asp-action="Index" asp-route-pagina="@(paginaAtual - 1)">&laquo; Anterior</a>
+                        </li>
+                    }
+
+                    @for (int i = 1; i <= totalPaginas; i++)
+                    {
+                        <li>
+                            <a asp-controller="Catalogo" asp-action="Index" asp-route-pagina="@i"
+                               class="@(i == paginaAtual ? "pagina-ativa" : "")">@i</a>
+                        </li>
+                    }
+
+                    @if (paginaAtual < totalPaginas)
+                    {
+                        <li>
+                            <a asp-controller="Catalogo" asp-action="Index" asp-route-pagina="@(paginaAtual + 1)">Seguinte &raquo;</a>
+                        </li>
+                    }
+                </ul>
+            </nav>
+        }
+
+        @section Scripts {
+    <script>
+        function aplicarFiltros() {
+            const texto = document.getElementById('pesquisaJogo').value.toLowerCase();
+            const apenasPromocao = document.getElementById('promocao').checked;
+
+            const plataformasSelecionadas = Array.from(document.querySelectorAll('.filtro-plataforma:checked')).map(cb => cb.value);
+            const generosSelecionados = Array.from(document.querySelectorAll('.filtro-genero:checked')).map(cb => cb.value);
+
+            const jogos = document.querySelectorAll('.linha-jogo');
+
+            jogos.forEach(jogo => {
+                const titulo = jogo.dataset.titulo;
+                const plataforma = jogo.dataset.plataforma;
+                const genero = jogo.dataset.genero;
+                const promocao = jogo.dataset.promocao;
+
+                const correspondeTexto = titulo.includes(texto);
+                const correspondePlataforma = plataformasSelecionadas.some(p => plataforma.includes(p));
+                const correspondeGenero = generosSelecionados.includes(genero);
+                const correspondePromocao = !apenasPromocao || promocao === "sim";
+
+                if (correspondeTexto && correspondePlataforma && correspondeGenero && correspondePromocao) {
+                    jogo.style.display = "flex";
+                } else {
+                    jogo.style.display = "none";
+                }
+            });
+        }
+
+        document.getElementById('pesquisaJogo').addEventListener('keyup', aplicarFiltros);
+        document.querySelectorAll('.filtro-plataforma, .filtro-genero, #promocao').forEach(el => {
+            el.addEventListener('change', aplicarFiltros);
+        });
+    </script>
+    }
+    </div>
+</div>

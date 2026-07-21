@@ -1,0 +1,53 @@
+<svg viewBox="0 0 600 400" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0e0e10"/>
+      <stop offset="100%" stop-color="#1c1c20"/>
+    </linearGradient>
+    <linearGradient id="ctrlGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6fc3f0"/>
+      <stop offset="100%" stop-color="#2f6fa8"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#4fa8e0" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#4fa8e0" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="600" height="400" rx="24" fill="url(#bgGrad)"/>
+  <circle cx="300" cy="150" r="180" fill="url(#glow)"/>
+
+  <!-- Corpo do comando -->
+  <g transform="translate(150,120)">
+    <path d="M40,60
+             C40,20 80,0 130,0
+             L170,0
+             C220,0 260,20 260,60
+             L280,110
+             C295,150 280,190 240,195
+             C215,198 205,175 190,165
+             C175,155 125,155 110,165
+             C95,175 85,198 60,195
+             C20,190 5,150 20,110
+             Z"
+          fill="url(#ctrlGrad)" stroke="#0e0e10" stroke-width="4"/>
+
+    <!-- Cruz direcional -->
+    <rect x="65" y="75" width="18" height="50" rx="4" fill="#0e0e10"/>
+    <rect x="49" y="91" width="50" height="18" rx="4" fill="#0e0e10"/>
+
+    <!-- Botões -->
+    <circle cx="228" cy="80" r="11" fill="#0e0e10"/>
+    <circle cx="252" cy="104" r="11" fill="#0e0e10"/>
+    <circle cx="228" cy="128" r="11" fill="#0e0e10"/>
+    <circle cx="204" cy="104" r="11" fill="#0e0e10"/>
+  </g>
+
+  <!-- Texto -->
+  <text x="300" y="330" font-family="Arial, Helvetica, sans-serif" font-size="52" font-weight="900" text-anchor="middle" fill="#e8e8ea">
+    Game<tspan fill="#4fa8e0">Shop</tspan>
+  </text>
+  <text x="300" y="362" font-family="Arial, Helvetica, sans-serif" font-size="16" letter-spacing="4" text-anchor="middle" fill="#9a9aa2">
+    LOJA DE JOGOS DIGITAL
+  </text>
+</svg>

@@ -1,0 +1,253 @@
+﻿@{
+    ViewData["Title"] = "Início";
+}
+
+<h2 class="mb-3">Últimas Novidades</h2>
+<!-- Hero: Banner Principal + Mosaico -->
+<div class="hero-eneba">
+    <div class="hero-principal" style="background-image: url('https://cms-assets.xboxservices.com/assets/31/6a/316a466f-284e-46c1-a2d0-a3f9501b272a.jpg?n=009310334_GLP-Page-Hero-1084_1920x1080.jpg');">
+        <div class="conteudo">
+            <span class="badge bg-danger mb-2">Pré-Compra Disponível</span>
+            <h1 class="fw-bold mb-2">Halo: Campaign Evolved</h1>
+            <strong class="texto-neon fs-4">59,99 €</strong>
+            <div class="mt-3">
+                <a asp-controller="Catalogo" asp-action="Index" class="btn btn-neon">Ver Catálogo</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="hero-mosaico">
+        <div class="hero-principal" style="background-image: url('https://image.api.playstation.com/vulcan/ap/rnd/202512/1205/74bb57eb10447ae35775f625271f202360bae45cb3572da5.jpg');">
+            <div class="conteudo">
+                <span class="badge bg-success mb-1">Novo</span>
+                <h5>Resident Evil Requiem</h5>
+                <p>PC / PS5 / Xbox / Switch 2 — 27 fevereiro</p>
+            </div>
+        </div>
+        <div class="hero-principal" style="background-image: url('https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3321460/abd7dbdeaede8b6c9a6d40bf116ff2b883f2dd45/header.jpg?t=1781661893');">
+            <div class="conteudo">
+                <span class="badge bg-info text-dark mb-1">Beta Fechada</span>
+                <h5>Crimson Desert</h5>
+                <p>PC / PS5 / Xbox — 19 março</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Lançamentos Recentes -->
+<h2 class="mb-3">Lançamentos Recentes</h2>
+<div class="fila-recomendados mb-5">
+    <div class="cartao-jogo">
+        <img src="~/images/assassins_creed_black_flag.jpg" alt="Assassin's Creed Black Flag Resynced" />
+        <div class="overlay-hover">
+            <a asp-controller="Catalogo" asp-action="Index" class="btn-ver-jogo">Ver Jogo</a>
+        </div>
+        <div class="corpo">
+            <span class="badge bg-success mb-2">Novo</span>
+            <h6>Assassin's Creed Black Flag Resynced</h6>
+            <p class="mb-0 text-muted small">PC / PS5 / Xbox — 9 julho</p>
+        </div>
+    </div>
+    <div class="cartao-jogo">
+        <img src="~/images/nioh_3.jpg" alt="Nioh 3" />
+        <div class="overlay-hover">
+            <a asp-controller="Catalogo" asp-action="Index" class="btn-ver-jogo">Ver Jogo</a>
+        </div>
+        <div class="corpo">
+            <span class="badge bg-success mb-2">Novo</span>
+            <h6>Nioh 3</h6>
+            <p class="mb-0 text-muted small">PC / PS5 — 6 fevereiro</p>
+        </div>
+    </div>
+    <div class="cartao-jogo">
+        <img src="~/images/resident_evil_requiem.jpg" alt="Resident Evil Requiem" />
+        <div class="overlay-hover">
+            <a asp-controller="Catalogo" asp-action="Index" class="btn-ver-jogo">Ver Jogo</a>
+        </div>
+        <div class="corpo">
+            <span class="badge bg-success mb-2">Novo</span>
+            <h6>Resident Evil Requiem</h6>
+            <p class="mb-0 text-muted small">PC / PS5 / Xbox / Switch 2 — 27 fevereiro</p>
+        </div>
+    </div>
+    <div class="cartao-jogo">
+        <img src="~/images/final_fantasy_remake_3.jpg" alt="Final Fantasy VII Remake Parte 3" />
+        <div class="overlay-hover">
+            <a asp-controller="Catalogo" asp-action="Index" class="btn-ver-jogo">Ver Jogo</a>
+        </div>
+        <div class="corpo">
+            <span class="badge bg-success mb-2">Novo</span>
+            <h6>Final Fantasy VII Remake — Parte 3</h6>
+            <p class="mb-0 text-muted small">PS5 — 27 fevereiro</p>
+        </div>
+    </div>
+    <div class="cartao-jogo">
+        <img src="~/images/halo_campaign_evolved.jpg" alt="Halo: Campaign Evolved" />
+        <div class="overlay-hover">
+            <a asp-controller="Catalogo" asp-action="Index" class="btn-ver-jogo">Ver Jogo</a>
+        </div>
+        <div class="corpo">
+            <span class="badge bg-danger mb-2">Pré-Compra</span>
+            <h6>Halo: Campaign Evolved</h6>
+            <p class="mb-0 text-muted small">PC / PS5 / Xbox — 28 julho</p>
+        </div>
+    </div>
+</div>
+
+<!-- Pré-Compras em Destaque -->
+<h2 class="mb-3">Pré-Compras em Destaque</h2>
+<div class="fila-recomendados mb-5">
+    <div class="cartao-jogo">
+        <img src="~/images/007_first_light.jpg" alt="007: First Light" />
+        <div class="overlay-hover">
+            <a asp-controller="Catalogo" asp-action="Index" class="btn-ver-jogo">Ver Jogo</a>
+        </div>
+        <div class="corpo">
+            <span class="badge bg-danger mb-2">Pré-Compra</span>
+            <h6>007: First Light</h6>
+            <p class="mb-0 text-muted small">PC / PS5 / Xbox — 27 março</p>
+        </div>
+    </div>
+    <div class="cartao-jogo">
+        <img src="~/images/pragmata.jpg" alt="Pragmata" />
+        <div class="overlay-hover">
+            <a asp-controller="Catalogo" asp-action="Index" class="btn-ver-jogo">Ver Jogo</a>
+        </div>
+        <div class="corpo">
+            <span class="badge bg-danger mb-2">Pré-Compra</span>
+            <h6>Pragmata</h6>
+            <p class="mb-0 text-muted small">PC / PS5 / Xbox — 24 abril</p>
+        </div>
+    </div>
+    <div class="cartao-jogo">
+        <img src="~/images/marvel_wolverine.jpg" alt="Marvel's Wolverine" />
+        <div class="overlay-hover">
+            <a asp-controller="Catalogo" asp-action="Index" class="btn-ver-jogo">Ver Jogo</a>
+        </div>
+        <div class="corpo">
+            <span class="badge bg-danger mb-2">Pré-Compra</span>
+            <h6>Marvel's Wolverine</h6>
+            <p class="mb-0 text-muted small">PS5 — Data a anunciar</p>
+        </div>
+    </div>
+</div>
+
+<!-- Em Breve & Beta Fechada -->
+<h2 class="mb-3">Em Breve &amp; Beta Fechada</h2>
+<div class="fila-recomendados mb-5">
+    <div class="cartao-jogo">
+        <img src="~/images/crimson_desert.jpg" alt="Crimson Desert" />
+        <div class="overlay-hover">
+            <a asp-controller="Catalogo" asp-action="Index" class="btn-ver-jogo">Ver Jogo</a>
+        </div>
+        <div class="corpo">
+            <span class="badge bg-info text-dark mb-2">Beta Fechada</span>
+            <h6>Crimson Desert</h6>
+            <p class="mb-0 text-muted small">PC / PS5 / Xbox — 19 março</p>
+        </div>
+    </div>
+    <div class="cartao-jogo">
+        <img src="~/images/the_bod.jpg" alt="The Blood of Dawnwalker" />
+        <div class="overlay-hover">
+            <a asp-controller="Catalogo" asp-action="Index" class="btn-ver-jogo">Ver Jogo</a>
+        </div>
+        <div class="corpo">
+            <span class="badge bg-info text-dark mb-2">Beta Fechada</span>
+            <h6>The Blood of Dawnwalker</h6>
+            <p class="mb-0 text-muted small">PC / PS5 / Xbox — Data a anunciar</p>
+        </div>
+    </div>
+    <div class="cartao-jogo">
+        <img src="~/images/silent_hill_townfall.jpg" alt="Silent Hill: Townfall" />
+        <div class="overlay-hover">
+            <a asp-controller="Catalogo" asp-action="Index" class="btn-ver-jogo">Ver Jogo</a>
+        </div>
+        <div class="corpo">
+            <span class="badge bg-secondary mb-2">Em Breve</span>
+            <h6>Silent Hill: Townfall</h6>
+            <p class="mb-0 text-muted small">PC / PS5 / Xbox — 2º semestre 2026</p>
+        </div>
+    </div>
+    <div class="cartao-jogo">
+        <img src="~/images/grand_theft_auto_vi.jpg" alt="Grand Theft Auto VI" />
+        <div class="overlay-hover">
+            <a asp-controller="Catalogo" asp-action="Index" class="btn-ver-jogo">Ver Jogo</a>
+        </div>
+        <div class="corpo">
+            <span class="badge bg-secondary mb-2">Em Breve</span>
+            <h6>Grand Theft Auto VI</h6>
+            <p class="mb-0 text-muted small">PS5 / Xbox — 2026</p>
+        </div>
+    </div>
+</div>
+
+<!-- Populares Entre os Jogadores -->
+<h2 class="mb-3">Populares Entre os Jogadores</h2>
+<div class="fila-recomendados mb-5">
+    <div class="cartao-jogo">
+        <img src="~/images/elden_ring.jpg" alt="Elden Ring" />
+        <div class="overlay-hover">
+            <a asp-controller="Catalogo" asp-action="Index" class="btn-ver-jogo">Ver Jogo</a>
+        </div>
+        <div class="corpo">
+            <h6>Elden Ring</h6>
+            <p class="mb-0 text-muted small">PC / PS5 / Xbox</p>
+            <p class="mb-0"><span class="preco-antigo">69,99 €</span> <strong class="texto-neon">49,99 €</strong></p>
+        </div>
+    </div>
+    <div class="cartao-jogo">
+        <img src="~/images/zelda_tears_of_the_kingdom.jpg" alt="The Legend of Zelda: Tears of the Kingdom" />
+        <div class="overlay-hover">
+            <a asp-controller="Catalogo" asp-action="Index" class="btn-ver-jogo">Ver Jogo</a>
+        </div>
+        <div class="corpo">
+            <h6>The Legend of Zelda: Tears of the Kingdom</h6>
+            <p class="mb-0 text-muted small">Nintendo Switch</p>
+            <p class="mb-0"><strong class="texto-neon">59,99 €</strong></p>
+        </div>
+    </div>
+    <div class="cartao-jogo">
+        <img src="~/images/grand_theft_auto_v.jpg" alt="Grand Theft Auto V" />
+        <div class="corpo">
+            <div class="overlay-hover">
+            <a asp-controller="Catalogo" asp-action="Index" class="btn-ver-jogo">Ver Jogo</a>
+        </div>
+            <h6>Grand Theft Auto V</h6>
+            <p class="mb-0 text-muted small">PC / PS5 / Xbox</p>
+            <p class="mb-0"><span class="preco-antigo">29,99 €</span> <strong class="texto-neon">14,99 €</strong></p>
+        </div>
+    </div>
+    <div class="cartao-jogo">
+        <img src="~/images/fc_2025.jpg" alt="EA Sports FC 25" />
+        <div class="corpo">
+            <div class="overlay-hover">
+            <a asp-controller="Catalogo" asp-action="Index" class="btn-ver-jogo">Ver Jogo</a>
+        </div>
+            <h6>EA Sports FC 25</h6>
+            <p class="mb-0 text-muted small">PS5 / Xbox / PC</p>
+            <p class="mb-0"><span class="preco-antigo">79,99 €</span> <strong class="texto-neon">39,99 €</strong></p>
+        </div>
+    </div>
+</div>
+
+<!-- Faixa de Confiança -->
+<div class="row text-center mt-4">
+    <div class="col-md-4 mb-3">
+        <div class="info-caixa">
+            <h5>🚚 Entrega Rápida</h5>
+            <p class="mb-0">Receba os seus jogos em 24 a 48 horas.</p>
+        </div>
+    </div>
+    <div class="col-md-4 mb-3">
+        <div class="info-caixa">
+            <h5>🔒 Compra Segura</h5>
+            <p class="mb-0">Pagamentos protegidos e garantia de satisfação.</p>
+        </div>
+    </div>
+    <div class="col-md-4 mb-3">
+        <div class="info-caixa">
+            <h5>🎁 Ofertas Semanais</h5>
+            <p class="mb-0">Descontos exclusivos todas as semanas.</p>
+        </div>
+    </div>
+</div>
