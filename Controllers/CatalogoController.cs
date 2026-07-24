@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using GameShop.Models;
 using System;
@@ -6,6 +7,9 @@ using System.Linq;
 
 namespace GameShop.Controllers
 {
+    // Só quem tiver sessão iniciada é que pode aceder a qualquer ação deste controller.
+    // Quem não estiver autenticado é redirecionado automaticamente para /Account/Login.
+    [Authorize]
     public class CatalogoController : Controller
     {
         private List<Jogo> ObterJogos()
@@ -206,7 +210,7 @@ namespace GameShop.Controllers
                 },
                 new Jogo
                 {
-                    Id = 14,
+                    Id = 13,
                     Titulo = "Spider-Man 2",
                     Plataforma = "PS5",
                     Genero = "Ação",
@@ -222,7 +226,7 @@ namespace GameShop.Controllers
                 },
                 new Jogo
                 {
-                    Id = 15,
+                    Id = 14,
                     Titulo = "Resident Evil 4 Remake",
                     Plataforma = "PC / PS5 / Xbox",
                     Genero = "Terror",
@@ -238,7 +242,7 @@ namespace GameShop.Controllers
                 },
                 new Jogo
                 {
-                    Id = 16,
+                    Id = 15,
                     Titulo = "Death Stranding 2: On the Beach",
                     Plataforma = "PS5",
                     Genero = "Aventura",
@@ -254,7 +258,7 @@ namespace GameShop.Controllers
                 },
                 new Jogo
                 {
-                    Id = 17,
+                    Id = 16,
                     Titulo = "Hollow Knight",
                     Plataforma = "PC / PS5 / Xbox / Switch",
                     Genero = "Indie",
@@ -270,7 +274,7 @@ namespace GameShop.Controllers
                 },
                 new Jogo
                 {
-                    Id = 18,
+                    Id = 17,
                     Titulo = "It Takes Two",
                     Plataforma = "PC / PS5 / Xbox",
                     Genero = "Aventura",
@@ -286,7 +290,7 @@ namespace GameShop.Controllers
                 },
                 new Jogo
                 {
-                    Id = 19,
+                    Id = 18,
                     Titulo = "Forza Horizon 5",
                     Plataforma = "PC / Xbox",
                     Genero = "Corridas",
